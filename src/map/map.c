@@ -1,4 +1,4 @@
-#include "map.h"
+#include "map/work.h"
 #include "bl/overlay.h"
 #include "random.h"
 #include "bl/backup.h"

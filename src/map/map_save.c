@@ -1,4 +1,4 @@
-#include "map.h"
+#include "map/work.h"
 
 u8 MapSave_ItemHeadBitTbl[6] = {
     MAP_ITEM_BIT(MAP_ITEM_HEAD_STAR),

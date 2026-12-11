@@ -2,7 +2,7 @@
 #define MAP_SAVE_H
 
 #include "bl_types.h"
-#include "map_defs.h"
+#include "map/defs.h"
 
 #define MAP_SAVE_WORK 0
 #define MAP_SAVE_BACKUP 1

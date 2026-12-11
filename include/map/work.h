@@ -1,13 +1,14 @@
-#ifndef MAP_H
-#define MAP_H
+#ifndef MAP_WORK_H
+#define MAP_WORK_H
 
-#include "map_save.h"
-#include "map_defs.h"
+#include "map/save.h"
+#include "map/defs.h"
 #include "file.h"
 #include "sprite.h"
 #include "vram.h"
 #include "color.h"
 #include "object.h"
+#include "tone.h"
 
 #include "bl_types.h"
 
@@ -53,8 +54,7 @@ typedef struct {
 	BLSprite *mainSpr; //0x18
 	BLVramImageKey imageKey; //0x1C
 	BLColorKey colorKey; //0x24
-	//TODO: Fix type once tone.c decompiled
-	u16 tone; //0x28
+	BLToneId tone; //0x28
 } MapSprite;
 
 typedef struct {
@@ -74,7 +74,9 @@ typedef struct {
 	u8 colType; //0x38
 	u16 unk3A; 
 	BLIVec2 tilePosX; //0x3C
-	u32 tileCol1[6][8]; //0x40
+	u32 tileCol1[4][8]; //0x40
+	u16 btnDown[16]; //0xC0
+	u16 btn[16]; //0xE0
 	fx32 targetAngle; //0x100
 	fx32 targetSpeed; //0x104
 	MapSprite spr; //0x108
@@ -108,7 +110,7 @@ typedef struct {
 	BLVramTexKey texKey; //0x14
 	BLColorKey colorKeyTone; //0x1C
 	BLColorKey colorKey; //0x20
-	u16 toneId; //0x24
+	BLToneId toneId; //0x24
 } MapTouchSpr;
 
 typedef struct {
@@ -145,8 +147,7 @@ typedef struct {
 	BLVramImageKey imageKey; //0x14
 	BLColorKey colorKey; //0x1C
 	u32 unk20; //0x20
-	//TODO: Fix type once tone.c decompiled
-	u16 tone; //0x24
+	BLToneId tone; //0x24
 } MapEvItem;
 
 typedef struct {
@@ -223,11 +224,11 @@ typedef struct {
 	fx32 farBGSpeed; //0x1698
 	BLColorKey bgToneColorKey; //0x169C
 	BLFile *bgToneFile[3]; //0x16A0
-	u16 bgToneId[3]; //0x16AC
+	BLToneId bgToneId[3]; //0x16AC
 	BLVec2 earthRideBGOfs; //0x16B4
 	BLColorKey bgColorKey; //0x16BC
 	BLFile *bgToneFile2[3]; //0x16C0
-	u16 bgToneId2[3]; //0x16CC
+	BLToneId bgToneId2[3]; //0x16CC
 	u8 unk16D2[2];
 	s8 objIdx[MAP_OBJ_MAX]; //0x16D4
 	MapObj obj[MAP_OBJ_MAX]; //0x1708
